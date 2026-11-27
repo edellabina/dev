@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>Il mio Contatore React</title>
+  <!-- 1. Carica React e ReactDOM -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <!-- 2. Carica Babel per tradurre il JSX direttamente nel browser -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <!-- Contenitore dove React monterà l'applicazione -->
+  <div id="root"></div>
+
+  <!-- 3. Il tuo script React (nota type="text/babel") -->
+  <script type="text/babel">
+    const { useState } = React;
+
+    function Contatore() {
+      const [conteggio, setConteggio] = useState(0);
+
+      return (
+        <div style={{ padding: '20px', fontFamily: 'sans-serif' }}>
+          <h2>Hai cliccato {conteggio} volte</h2>
+          <button onClick={() => setConteggio(conteggio + 1)}>
+            Aumenta (+1)
+          </button>
+          <button onClick={() => setConteggio(0)} style={{ marginLeft: '10px' }}>
+            Azzera
+          </button>
+        </div>
+      );
+    }
+
+    // Collega il componente al div "root"
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<Contatore />);
+  </script>
+</body>
+</html>
